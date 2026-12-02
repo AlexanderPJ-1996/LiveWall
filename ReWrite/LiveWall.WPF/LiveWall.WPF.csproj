@@ -1,0 +1,33 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+	
+	<PropertyGroup Label="Propiedades generales">
+        
+		<OutputType>WinExe</OutputType>
+		<TargetFramework>net11.0-windows</TargetFramework>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<UseWPF>true</UseWPF>
+        
+		<AssemblyTitle>LiveWall</AssemblyTitle>
+		<Product>LiveWall: Fondos de pantalla animados</Product>
+        <AssemblyName>LiveWall</AssemblyName>
+		<Version>1.0.0.0</Version>
+		<Authors>Fork: AlexanderPJ-1996 | Oeiginal: SegoCode</Authors>
+		<Copyright>GPL-3.0 license</Copyright>
+		<Description>LiveWall: Fondos de pantalla animados para Windows (Fork de AutoWall)</Description>
+		<RepositoryUrl>https://github.com/AlexanderPJ-1996/LiveWall</RepositoryUrl>
+		<ApplicationIcon>MyResx\LiveWall.ico</ApplicationIcon>
+		<PlatformTarget>AnyCPU</PlatformTarget>
+        
+	</PropertyGroup>
+	
+	<ItemGroup Label="Recursos">
+		<None Remove="MyResx\**" />
+		<Resource Include="MyResx\**" />
+	</ItemGroup>
+	
+	<ItemGroup Label="Librerías/componentes de terceros">
+		<PackageReference Include="CommunityToolkit.Mvvm" />
+	</ItemGroup>
+	
+</Project>

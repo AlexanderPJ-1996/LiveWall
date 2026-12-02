@@ -1,0 +1,11 @@
+<Project>
+	
+	<PropertyGroup>
+		<ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+	</PropertyGroup>
+	
+	<ItemGroup Label="Interfaz de usuario (UI)" >
+		<PackageVersion Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+	</ItemGroup>
+	
+</Project>
