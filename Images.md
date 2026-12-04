@@ -98,4 +98,36 @@
 	
 	https://icon-icons.com/es/icono/cerca-de/119285
 	
+# Cabaña Río Luciérnagas
+
+> Vídeo de <a href="https://pixabay.com/es/users/monk_vadim-23253177/?utm_source=link-attribution&utm_medium=referral&utm_campaign=video&utm_content=163033">Vadim Monk</a> de <a href="https://pixabay.com/es//?utm_source=link-attribution&utm_medium=referral&utm_campaign=video&utm_content=163033">Pixabay</a>
+
+> Licencia: Licencia de contenido de Pixabay
+
+> Estado: Original
+
+<p align="center">
+    <img src="https://pixabay.com/es/videos/download/video-163033_medium.mp4" width="150">
+</p>
+
+> Url:
+	
+	https://pixabay.com/es/videos/caba%C3%B1a-r%C3%ADo-luci%C3%A9rnagas-163033/
+	
+# Luna Gran Cielo
+
+> GIF de <a href="https://pixabay.com/es/users/mxj_files-41050463/?utm_source=link-attribution&utm_medium=referral&utm_campaign=animation&utm_content=28903">Marijana Jakelich</a> de <a href="https://pixabay.com/es//?utm_source=link-attribution&utm_medium=referral&utm_campaign=animation&utm_content=28903">Pixabay</a>
+
+> Licencia: Licencia de contenido de Pixabay
+
+> Estado: Original
+
+<p align="center">
+    <img src="https://cdn.pixabay.com/animation/2026/10/24/10/33/10-33-14-856_512.gif" width="150">
+</p>
+
+> Url:
+	
+	https://pixabay.com/es/gifs/luna-gran-luna-cielo-mar-ondas-28903/
+	
 # 

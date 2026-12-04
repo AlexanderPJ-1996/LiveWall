@@ -25,6 +25,11 @@
 	<ui:FluentWindow.DataContext>
 		<vm:InicioVM />
 	</ui:FluentWindow.DataContext>
+
+	<ui:FluentWindow.Resources>
+		<BooleanToVisibilityConverter x:Key="BoolToVis" />
+		<local:InverseBoolConverter x:Key="InverseBool" />
+	</ui:FluentWindow.Resources>
 	
 	<!-- Controles -->
 	<Grid>
@@ -52,8 +57,42 @@
 				<RowDefinition Height="Auto" />
 				<RowDefinition Height="Auto" />
 				<RowDefinition Height="Auto" />
+				<RowDefinition Height="Auto" />
 			</Grid.RowDefinitions>
-			
+
+			<!-- Banner de actualización disponible -->
+			<Grid Height="30" 
+				  Margin="0, 0, 0, 10" 
+				  Visibility="{Binding HasUpdate, Converter={StaticResource BoolToVis}}" 
+				  Grid.Row="0" 
+				  >
+				<Grid.ColumnDefinitions>
+					<ColumnDefinition Width="*" />
+					<ColumnDefinition Width="Auto" />
+				</Grid.ColumnDefinitions>
+
+				<ui:TextBlock Text="{Binding TxtUpdate}" 
+							  FontWeight="Bold" 
+							  Foreground="#4CC2FF" 
+							  VerticalAlignment="Center" 
+							  Grid.Column="0" 
+							  />
+
+				<ui:Button x:Name="BtnUpdate" 
+						   Width="150" 
+						   Height="30" 
+						   CornerRadius="15" 
+						   BorderBrush="Gray" 
+						   BorderThickness="1" 
+						   ToolTip="{Binding TipUpdate}" 
+						   IsEnabled="{Binding IsUpdating, Converter={StaticResource InverseBool}}" 
+						   Command="{Binding UpdateCommand}"
+						   Grid.Column="1" 
+						   >
+					<ui:TextBlock Text="Actualizar" FontWeight="Bold" />
+				</ui:Button>
+			</Grid>
+
 			<!-- Wallpaper -->
 			<ui:TextBox x:Name="TBxFiles" 
 						Height="40" 
@@ -62,30 +101,53 @@
 						PlaceholderText="{Binding TipFiles}" 
 						VerticalContentAlignment="Center" 
 						TextAlignment="Left" 
-						Grid.Row="0" 
+						Text="{Binding WallpaperPath, UpdateSourceTrigger=PropertyChanged}" 
+						IsEnabled="{Binding IsBusy, Converter={StaticResource InverseBool}}" 
+						Grid.Row="1" 
 						/>
 			
 			<!-- Cargar al iniciar Windows -->
 			<Grid Height="30" 
 				  Margin="0, 10, 0, 0" 
-				  Grid.Row="1" 
+				  Grid.Row="2" 
 				  >
 				
 				<Grid.ColumnDefinitions>
 					<ColumnDefinition Width="Auto" />
 					<ColumnDefinition Width="*" />
+					<ColumnDefinition Width="Auto" />
+					<ColumnDefinition Width="Auto" />
 				</Grid.ColumnDefinitions>
 
 				<CheckBox x:Name="ChBStart" 
 						  Content="{Binding TxtStart}" 
 						  FontWeight="Bold" 
+						  IsChecked="{Binding StartWithWindows}" 
+						  IsEnabled="{Binding IsBusy, Converter={StaticResource InverseBool}}" 
 						  Grid.Column="0" 
 						  />
+
+				<!-- Vista previa del wallpaper (Etapa 13) -->
+				<ui:Button x:Name="BtnPreview"
+						   Content="👁 Vista previa"
+						   ToolTip="Previsualizar el wallpaper sin aplicarlo"
+						   Command="{Binding PreviewCommand}"
+						   Margin="0, 0, 8, 0"
+						   Grid.Column="2" 
+						   />
+
+				<!-- Abrir el editor de configuración (Etapa 13) -->
+				<ui:Button x:Name="BtnSettings"
+						   Content="⚙ Ajustes"
+						   ToolTip="Abrir la configuración de LiveWall"
+						   Command="{Binding OpenSettingsCommand}"
+						   Grid.Column="3" 
+						   />
 				
 			</Grid>
 
 			<Grid Margin="0, 10, 0, 0" 
-				  Grid.Row="2" 
+				  Grid.Row="3" 
 				  >
 
 				<Grid.ColumnDefinitions>
@@ -105,6 +167,8 @@
 						   CornerRadius="15" 
 						   Background="Transparent" 
 						   ToolTip="{Binding TipApply}" 
+						   Command="{Binding ApplyCommand}" 
+						   IsEnabled="{Binding IsBusy, Converter={StaticResource InverseBool}}" 
 						   Grid.Column="0" 
 						   >
 					
@@ -140,6 +204,8 @@
 						   CornerRadius="15" 
 						   Background="Transparent" 
 						   ToolTip="{Binding TipFiles}" 
+						   Command="{Binding BrowseCommand}" 
+						   IsEnabled="{Binding IsBusy, Converter={StaticResource InverseBool}}" 
 						   Grid.Column="2" 
 						   >
 					
@@ -175,6 +241,8 @@
 						   CornerRadius="15" 
 						   Background="Transparent" 
 						   ToolTip="{Binding TipReset}" 
+						   Command="{Binding ResetCommand}" 
+						   IsEnabled="{Binding IsBusy, Converter={StaticResource InverseBool}}" 
 						   Grid.Column="4" 
 						   >
 

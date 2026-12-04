@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	
+	<PropertyGroup Label="Propiedades generales">
+		
+		<TargetFramework>net11.0-windows</TargetFramework>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+		<UseWPF>true</UseWPF>
+		
+		<AssemblyTitle>LiveWall.Core.Test</AssemblyTitle>
+		<Product>LiveWall.Core.Test</Product>
+		<Version>1.0.0.0</Version>
+		<Authors>AlexanderPJ-1996</Authors>
+		<Copyright>GPL-3.0 license</Copyright>
+		<Description>Librería de pruebas unitarias para Backend | LiveWall: Fondos de pantalla animados para Windows (Fork de AutoWall)</Description>
+		<RepositoryUrl>https://github.com/AlexanderPJ-1996/LiveWall</RepositoryUrl>
+		
+		<IsPackable>false</IsPackable>
+		
+	</PropertyGroup>
+	
+	<ItemGroup Label="Librerías/componentes de terceros">
+		<PackageReference Include="Microsoft.NET.Test.Sdk" />
+		<PackageReference Include="xunit" />
+		<PackageReference Include="xunit.runner.visualstudio" />
+		<ProjectReference Include="..\LiveWall.Core\LiveWall.Core.csproj" />
+	</ItemGroup>
+	
+</Project>

@@ -1,3 +1,5 @@
 <Solution>
+  <Project Path="LiveWall.Core/LiveWall.Core.csproj" />
   <Project Path="LiveWall.WPF/LiveWall.WPF.csproj" />
+  <Project Path="LiveWall.Core.Tests/LiveWall.Core.Tests.csproj" />
 </Solution>

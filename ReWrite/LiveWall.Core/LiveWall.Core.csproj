@@ -1,0 +1,30 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+	
+	<PropertyGroup Label="Propiedades generales">
+		
+		<TargetFramework>net11.0-windows</TargetFramework>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+		<UseWPF>true</UseWPF>
+		
+		<AssemblyTitle>LiveWall.Core</AssemblyTitle>
+		<Product>LiveWall.Core</Product>
+		<Version>1.0.0.0</Version>
+		<Authors>AlexanderPJ-1996</Authors>
+		<Copyright>GPL-3.0 license</Copyright>
+		<Description>Librería Backend | LiveWall: Fondos de pantalla animados para Windows (Fork de AutoWall)</Description>
+		<RepositoryUrl>https://github.com/AlexanderPJ-1996/LiveWall</RepositoryUrl>
+		
+		<RootNamespace>LiveWall.Core</RootNamespace>
+		
+	</PropertyGroup>
+	
+	<ItemGroup Label="Librerías/componentes de terceros">
+		<PackageReference Include="Microsoft.Web.WebView2" />
+	</ItemGroup>
+	
+	<ItemGroup Label="Visibilidad para pruebas">
+		<InternalsVisibleTo Include="LiveWall.Core.Tests" />
+	</ItemGroup>
+	
+</Project>

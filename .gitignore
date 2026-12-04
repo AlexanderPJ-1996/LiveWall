@@ -431,3 +431,6 @@ FodyWeavers.xsd
 *.lib
 *.com
 *.exe_bak
+
+# Binarios de terceros (mpv, etc.) — no versionar
+/Tools/

@@ -1,0 +1,155 @@
+<!-- Editor visual de configuración (Etapa 13) -->
+<ui:FluentWindow x:Class="LiveWall.WPF.Views.Settings"
+                 xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                 xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+                 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+                 xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+                 xmlns:vm="clr-namespace:LiveWall.WPF.ViewModels"
+                 mc:Ignorable="d"
+                 Width="560" Height="640"
+                 MinWidth="560" MinHeight="640"
+                 MaxWidth="560" MaxHeight="640"
+                 WindowStartupLocation="CenterScreen"
+                 ExtendsContentIntoTitleBar="True"
+                 WindowBackdropType="Acrylic"
+                 WindowStyle="None"
+				 ShowInTaskbar="False" 
+                 FontFamily="Segoe UI"
+                 FontSize="14"
+                 Title="LiveWall - Configuración"
+                 Icon="/MyResx/LiveWall.ico">
+
+    <ui:FluentWindow.DataContext>
+        <vm:SettingsVM />
+    </ui:FluentWindow.DataContext>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <ui:TitleBar Title="{Binding TxTTitle}"
+                     Height="30"
+                     FontWeight="Bold"
+                     ShowMaximize="False"
+                     ShowMinimize="False"
+                     Icon="/MyResx/LiveWall.ico"
+                     Background="#3C3C3C"
+                     Grid.Row="0" />
+
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="10" Grid.Row="1">
+            <StackPanel>
+
+                <ui:TextBlock Text="Reproducción y rendimiento"
+                              FontWeight="Bold" FontSize="16" Margin="0,0,0,8" />
+
+                <CheckBox Content="Auto-pausa cuando el wallpaper no es visible"
+                          IsChecked="{Binding AutoPauseFeature}" Margin="0,4" />
+
+                <CheckBox Content="Forzar refresco automático (Windows 11)"
+                          IsChecked="{Binding ForceAutoRefresh}" Margin="0,4" />
+
+                <Grid Margin="0,4">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <ui:TextBlock Text="Volumen de mpv" VerticalAlignment="Center" Grid.Column="0" />
+                    <ui:NumberBox Value="{Binding MpvVolume}" Minimum="0" Maximum="100"
+                                  Width="100" ClearButtonEnabled="False" Grid.Column="1" />
+                </Grid>
+
+                <CheckBox Content="Habilitar deband (mejora de calidad)"
+                          IsChecked="{Binding MpvDeband}" Margin="0,4" />
+
+                <Grid Margin="0,4">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <ui:TextBlock Text="Decodificación por hardware (mpv)"
+                                  VerticalAlignment="Center" Grid.Column="0" />
+                    <ComboBox x:Name="CboHwDec" SelectedIndex="{Binding MpvHwDecIndex}"
+                              Width="120" Grid.Column="1">
+                        <ComboBoxItem Content="auto" />
+                        <ComboBoxItem Content="no" />
+                        <ComboBoxItem Content="yes" />
+                    </ComboBox>
+                </Grid>
+
+                <ui:TextBlock Text="Interacción"
+                              FontWeight="Bold" FontSize="16" Margin="0,16,0,8" />
+
+                <CheckBox Content="Permitir que el ratón interactúe con el wallpaper"
+                          IsChecked="{Binding MouseToWallpaper}" Margin="0,4" />
+
+                <CheckBox Content="Forzar envío del ratón siempre (no solo YouTube)"
+                          IsChecked="{Binding ForceMouseToWallpaper}" Margin="0,4" />
+
+                <ui:TextBlock Text="Pantallas múltiples"
+                              FontWeight="Bold" FontSize="16" Margin="0,16,0,8" />
+
+                <Grid Margin="0,4">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <ui:TextBlock Text="Pantalla del wallpaper" VerticalAlignment="Center" Grid.Column="0" />
+                    <ComboBox x:Name="CboScreen" ItemsSource="{Binding Screens}"
+                              SelectedIndex="{Binding SelectedScreenIndex}"
+                              DisplayMemberPath="Label" Width="220" Grid.Column="1" />
+                </Grid>
+
+                <ui:TextBlock Text="Wallpaper web"
+                              FontWeight="Bold" FontSize="16" Margin="0,16,0,8" />
+
+                <CheckBox Content="Convertir URLs de YouTube al formato embed"
+                          IsChecked="{Binding AutoYouTubeParse}" Margin="0,4" />
+
+                <CheckBox Content="Usar WebView2 siempre (experimental)"
+                          IsChecked="{Binding ForceWebView}" Margin="0,4" />
+
+                <ui:TextBlock Text="Playlist"
+                              FontWeight="Bold" FontSize="16" Margin="0,16,0,8" />
+
+                <CheckBox Content="Repetir playlist (loop)"
+                          IsChecked="{Binding PlaylistLoop}" Margin="0,4" />
+
+                <CheckBox Content="Orden aleatorio (shuffle)"
+                          IsChecked="{Binding PlaylistShuffle}" Margin="0,4" />
+
+                <ui:TextBlock Text="Interfaz"
+                              FontWeight="Bold" FontSize="16" Margin="0,16,0,8" />
+
+                <CheckBox Content="Botón Reestablecer en rojo"
+                          IsChecked="{Binding RedResetButton}" Margin="0,4" />
+
+                <CheckBox Content="Permitir seleccionar cualquier archivo"
+                          IsChecked="{Binding AllFilesAllowed}" Margin="0,4" />
+
+            </StackPanel>
+        </ScrollViewer>
+
+        <Grid Margin="10" Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <ui:Button x:Name="BtnResetDefaults"
+                       Content="Restablecer valores por defecto"
+                       Command="{Binding ResetDefaultsCommand}"
+                       HorizontalAlignment="Left" Grid.Column="0" />
+
+            <ui:Button x:Name="BtnClose"
+                       Content="Cerrar" Width="150"
+                       Command="{Binding CloseCommand}"
+                       HorizontalAlignment="Right" Grid.Column="1" />
+        </Grid>
+
+    </Grid>
+
+</ui:FluentWindow>
