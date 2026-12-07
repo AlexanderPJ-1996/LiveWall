@@ -1,31 +1,32 @@
 ﻿<!-- Página de inicio -->
-<ui:FluentWindow x:Class="LiveWall.WPF.Views.Inicio" 
-				 xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
-				 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" 
-				 xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
-				 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
-				 xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml" 
-				 xmlns:local="clr-namespace:LiveWall.WPF.Views" 
-				 xmlns:vm="clr-namespace:LiveWall.WPF.ViewModels" 
-				 mc:Ignorable="d" 
-				 Width="600" Height="170" 
-				 MinWidth="600" MinHeight="170" 
-				 MaxWidth="600" MaxHeight="170" 
-				 WindowStartupLocation="CenterScreen" 
-				 ExtendsContentIntoTitleBar="True" 
-				 WindowBackdropType="Acrylic" 
-				 WindowStyle="None" 
-				 FontFamily="Segoe UI" 
-				 FontSize="16" 
-				 Title="{Binding TxTTitle}" 
-				 Icon="/MyResx/LiveWall.ico" 
-				 >
-	
+<ui:FluentWindow 
+	x:Class="LiveWall.WPF.Views.Inicio" 
+	xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+	xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" 
+	xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+	xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+	xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml" 
+	xmlns:local="clr-namespace:LiveWall.WPF.Views" 
+	xmlns:vm="clr-namespace:LiveWall.WPF.ViewModels" 
+	mc:Ignorable="d" 
+	Width="600" Height="170" 
+	MinWidth="600" MinHeight="170" 
+	MaxWidth="600" MaxHeight="170" 
+	WindowStartupLocation="CenterScreen" 
+	ExtendsContentIntoTitleBar="True" 
+	WindowBackdropType="Acrylic" 
+	WindowStyle="None" 
+	FontFamily="Segoe UI" 
+	FontSize="16" 
+	Title="{Binding TxTTitle}" 
+	Icon="/MyResx/LiveWall.ico" 
+	>
+		
 	<!-- ViewModel -->
 	<ui:FluentWindow.DataContext>
 		<vm:InicioVM />
 	</ui:FluentWindow.DataContext>
-
+	
 	<ui:FluentWindow.Resources>
 		<BooleanToVisibilityConverter x:Key="BoolToVis" />
 		<local:InverseBoolConverter x:Key="InverseBool" />
@@ -40,18 +41,20 @@
 		</Grid.RowDefinitions>
 		
 		<!-- Barra de título -->
-		<ui:TitleBar Title="{Binding TxTTitle}" 
-					 Height="30" 
-					 FontWeight="Bold" 
-					 ShowMaximize="False" 
-					 Icon="/MyResx/LiveWall.ico" 
-					 Background="#3C3C3C" 
-					 Grid.Row="0" 
-					 />
-
-		<Grid Margin="10" 
-			  Grid.Row="1" 
-			  >
+		<ui:TitleBar
+			Title="{Binding TxTTitle}" 
+			Height="30" 
+			FontWeight="Bold" 
+			ShowMaximize="False" 
+			Icon="/MyResx/LiveWall.ico" 
+			Background="#3C3C3C" 
+			Grid.Row="0" 
+			/>
+		
+		<Grid 
+			Margin="10" 
+			Grid.Row="1" 
+			>
 			
 			<Grid.RowDefinitions>
 				<RowDefinition Height="Auto" />
@@ -59,58 +62,70 @@
 				<RowDefinition Height="Auto" />
 				<RowDefinition Height="Auto" />
 			</Grid.RowDefinitions>
-
+			
 			<!-- Banner de actualización disponible -->
-			<Grid Height="30" 
-				  Margin="0, 0, 0, 10" 
-				  Visibility="{Binding HasUpdate, Converter={StaticResource BoolToVis}}" 
-				  Grid.Row="0" 
-				  >
+			<Grid 
+				Height="30" 
+				Margin="0, 0, 0, 10" 
+				Visibility="{Binding HasUpdate, Converter={StaticResource BoolToVis}}" 
+				Grid.Row="0" 
+				>
+				  
 				<Grid.ColumnDefinitions>
 					<ColumnDefinition Width="*" />
 					<ColumnDefinition Width="Auto" />
 				</Grid.ColumnDefinitions>
-
-				<ui:TextBlock Text="{Binding TxtUpdate}" 
-							  FontWeight="Bold" 
-							  Foreground="#4CC2FF" 
-							  VerticalAlignment="Center" 
-							  Grid.Column="0" 
-							  />
-
-				<ui:Button x:Name="BtnUpdate" 
-						   Width="150" 
-						   Height="30" 
-						   CornerRadius="15" 
-						   BorderBrush="Gray" 
-						   BorderThickness="1" 
-						   ToolTip="{Binding TipUpdate}" 
-						   IsEnabled="{Binding IsUpdating, Converter={StaticResource InverseBool}}" 
-						   Command="{Binding UpdateCommand}"
-						   Grid.Column="1" 
-						   >
-					<ui:TextBlock Text="Actualizar" FontWeight="Bold" />
-				</ui:Button>
-			</Grid>
-
-			<!-- Wallpaper -->
-			<ui:TextBox x:Name="TBxFiles" 
-						Height="40" 
-						BorderBrush="Gray" 
-						BorderThickness="1" 
-						PlaceholderText="{Binding TipFiles}" 
-						VerticalContentAlignment="Center" 
-						TextAlignment="Left" 
-						Text="{Binding WallpaperPath, UpdateSourceTrigger=PropertyChanged}" 
-						IsEnabled="{Binding IsBusy, Converter={StaticResource InverseBool}}" 
-						Grid.Row="1" 
+				
+				<ui:TextBlock 
+					Text="{Binding TxtUpdate}" 
+					FontWeight="Bold" 
+					Foreground="#4CC2FF" 
+					VerticalAlignment="Center" 
+					Grid.Column="0" 
+					/>
+					
+				<ui:Button 
+					x:Name="BtnUpdate" 
+					Width="150" 
+					Height="30" 
+					CornerRadius="15" 
+					BorderBrush="Gray" 
+					BorderThickness="1" 
+					ToolTip="{Binding TipUpdate}" 
+					IsEnabled="{Binding IsUpdating, Converter={StaticResource InverseBool}}" 
+					Command="{Binding UpdateCommand}" 
+					Grid.Column="1" 
+					>
+					
+					<ui:TextBlock 
+						Text="Actualizar" 
+						FontWeight="Bold" 
 						/>
+					
+				</ui:Button>
+				
+			</Grid>
+			
+			<!-- Wallpaper -->
+			<ui:TextBox 
+				x:Name="TBxFiles" 
+				Height="40" 
+				BorderBrush="Gray" 
+				BorderThickness="1" 
+				PlaceholderText="{Binding TipFiles}" 
+				VerticalContentAlignment="Center" 
+				TextAlignment="Left" 
+				Text="{Binding WallpaperPath, UpdateSourceTrigger=PropertyChanged}" 
+				IsEnabled="{Binding IsBusy, Converter={StaticResource InverseBool}}" 
+				Grid.Row="1" 
+				/>
 			
 			<!-- Cargar al iniciar Windows -->
-			<Grid Height="30" 
-				  Margin="0, 10, 0, 0" 
-				  Grid.Row="2" 
-				  >
+			<Grid 
+				Height="30" 
+				Margin="0, 10, 0, 0" 
+				Grid.Row="2" 
+				>
 				
 				<Grid.ColumnDefinitions>
 					<ColumnDefinition Width="Auto" />
@@ -118,38 +133,42 @@
 					<ColumnDefinition Width="Auto" />
 					<ColumnDefinition Width="Auto" />
 				</Grid.ColumnDefinitions>
-
-				<CheckBox x:Name="ChBStart" 
-						  Content="{Binding TxtStart}" 
-						  FontWeight="Bold" 
-						  IsChecked="{Binding StartWithWindows}" 
-						  IsEnabled="{Binding IsBusy, Converter={StaticResource InverseBool}}" 
-						  Grid.Column="0" 
-						  />
-
+				
+				<CheckBox 
+					x:Name="ChBStart" 
+					Content="{Binding TxtStart}" 
+					FontWeight="Bold" 
+					IsChecked="{Binding StartWithWindows}" 
+					IsEnabled="{Binding IsBusy, Converter={StaticResource InverseBool}}" 
+					Grid.Column="0" 
+					/>
+					
 				<!-- Vista previa del wallpaper (Etapa 13) -->
-				<ui:Button x:Name="BtnPreview"
-						   Content="👁 Vista previa"
-						   ToolTip="Previsualizar el wallpaper sin aplicarlo"
-						   Command="{Binding PreviewCommand}"
-						   Margin="0, 0, 8, 0"
-						   Grid.Column="2" 
-						   />
-
+				<ui:Button 
+					x:Name="BtnPreview" 
+					Content="👁 Vista previa" 
+					ToolTip="Previsualizar el wallpaper sin aplicarlo" 
+					Command="{Binding PreviewCommand}" 
+					Margin="0, 0, 8, 0" 
+					Grid.Column="2" 
+					/>
+					
 				<!-- Abrir el editor de configuración (Etapa 13) -->
-				<ui:Button x:Name="BtnSettings"
-						   Content="⚙ Ajustes"
-						   ToolTip="Abrir la configuración de LiveWall"
-						   Command="{Binding OpenSettingsCommand}"
-						   Grid.Column="3" 
-						   />
+				<ui:Button 
+					x:Name="BtnSettings" 
+					Content="⚙ Ajustes" 
+					ToolTip="Abrir la configuración de LiveWall" 
+					Command="{Binding OpenSettingsCommand}" 
+					Grid.Column="3" 
+					/>
 				
 			</Grid>
-
-			<Grid Margin="0, 10, 0, 0" 
-				  Grid.Row="3" 
-				  >
-
+			
+			<Grid 
+				Margin="0, 10, 0, 0" 
+				Grid.Row="3" 
+				>
+				
 				<Grid.ColumnDefinitions>
 					<ColumnDefinition Width="Auto" />
 					<ColumnDefinition Width="*" />
@@ -159,18 +178,19 @@
 				</Grid.ColumnDefinitions>
 				
 				<!-- Aplicar wallpaper -->
-				<ui:Button x:Name="BtnApply" 
-						   Width="150" 
-						   Height="30" 
-						   BorderBrush="Gray" 
-						   BorderThickness="1" 
-						   CornerRadius="15" 
-						   Background="Transparent" 
-						   ToolTip="{Binding TipApply}" 
-						   Command="{Binding ApplyCommand}" 
-						   IsEnabled="{Binding IsBusy, Converter={StaticResource InverseBool}}" 
-						   Grid.Column="0" 
-						   >
+				<ui:Button 
+					x:Name="BtnApply" 
+					Width="150" 
+					Height="30" 
+					BorderBrush="Gray" 
+					BorderThickness="1" 
+					CornerRadius="15" 
+					Background="Transparent" 
+					ToolTip="{Binding TipApply}" 
+					Command="{Binding ApplyCommand}" 
+					IsEnabled="{Binding IsBusy, Converter={StaticResource InverseBool}}" 
+					Grid.Column="0" 
+					>
 					
 					<Grid>
 						
@@ -179,35 +199,38 @@
 							<ColumnDefinition Width="*" />
 						</Grid.ColumnDefinitions>
 						
-						<ui:Image Source="/MyResx/CApply.png" 
-								  Grid.Column="0" 
-								  />
+						<ui:Image 
+							Source="/MyResx/CApply.png" 
+							Grid.Column="0" 
+							/>
 						
-						<ui:TextBlock Text="{Binding TxtApply}" 
-									  FontWeight="Bold" 
-									  VerticalAlignment="Center" 
-									  TextAlignment="Left" 
-									  Margin="10, 0, 0, 0" 
-									  Grid.Column="1" 
-									  />
+						<ui:TextBlock 
+							Text="{Binding TxtApply}" 
+							FontWeight="Bold" 
+							VerticalAlignment="Center" 
+							TextAlignment="Left" 
+							Margin="10, 0, 0, 0" 
+							Grid.Column="1" 
+							/>
 						
 					</Grid>
 					
 				</ui:Button>
 				
 				<!-- Seleccionar wallpaper desde archivos -->
-				<ui:Button x:Name="BtnFiles" 
-						   Width="150" 
-						   Height="30" 
-						   BorderBrush="Gray" 
-						   BorderThickness="1" 
-						   CornerRadius="15" 
-						   Background="Transparent" 
-						   ToolTip="{Binding TipFiles}" 
-						   Command="{Binding BrowseCommand}" 
-						   IsEnabled="{Binding IsBusy, Converter={StaticResource InverseBool}}" 
-						   Grid.Column="2" 
-						   >
+				<ui:Button 
+					x:Name="BtnFiles" 
+					Width="150" 
+					Height="30" 
+					BorderBrush="Gray" 
+					BorderThickness="1" 
+					CornerRadius="15" 
+					Background="Transparent" 
+					ToolTip="{Binding TipFiles}" 
+					Command="{Binding BrowseCommand}" 
+					IsEnabled="{Binding IsBusy, Converter={StaticResource InverseBool}}" 
+					Grid.Column="2" 
+					>
 					
 					<Grid>
 						
@@ -216,61 +239,66 @@
 							<ColumnDefinition Width="*" />
 						</Grid.ColumnDefinitions>
 						
-						<ui:Image Source="/MyResx/CFiles.png" 
-								  Grid.Column="0" 
-								  />
+						<ui:Image 
+							Source="/MyResx/CFiles.png" 
+							Grid.Column="0" 
+							/>
 						
-						<ui:TextBlock Text="{Binding TxtFiles}" 
-									  FontWeight="Bold" 
-									  VerticalAlignment="Center" 
-									  TextAlignment="Left" 
-									  Margin="10, 0, 0, 0" 
-									  Grid.Column="1" 
-									  />
+						<ui:TextBlock 
+							Text="{Binding TxtFiles}" 
+							FontWeight="Bold" 
+							VerticalAlignment="Center" 
+							TextAlignment="Left" 
+							Margin="10, 0, 0, 0" 
+							Grid.Column="1" 
+							/>
 						
 					</Grid>
-
+					
 				</ui:Button>
-
+				
 				<!-- Reestablecer todo -->
-				<ui:Button x:Name="BtnReset" 
-						   Width="150" 
-						   Height="30" 
-						   BorderBrush="Gray" 
-						   BorderThickness="1" 
-						   CornerRadius="15" 
-						   Background="Transparent" 
-						   ToolTip="{Binding TipReset}" 
-						   Command="{Binding ResetCommand}" 
-						   IsEnabled="{Binding IsBusy, Converter={StaticResource InverseBool}}" 
-						   Grid.Column="4" 
-						   >
-
+				<ui:Button 
+					x:Name="BtnReset" 
+					Width="150" 
+					Height="30" 
+					BorderBrush="Gray" 
+					BorderThickness="1" 
+					CornerRadius="15" 
+					Background="Transparent" 
+					ToolTip="{Binding TipReset}" 
+					Command="{Binding ResetCommand}" 
+					IsEnabled="{Binding IsBusy, Converter={StaticResource InverseBool}}" 
+					Grid.Column="4" 
+					>
+					
 					<Grid>
-
+					
 						<Grid.ColumnDefinitions>
 							<ColumnDefinition Width="Auto" />
 							<ColumnDefinition Width="*" />
 						</Grid.ColumnDefinitions>
-
-						<ui:Image Source="/MyResx/CReset.png" 
-								  Grid.Column="0" 
-								  />
-
-						<ui:TextBlock Text="{Binding TxtReset}" 
-									  FontWeight="Bold" 
-									  VerticalAlignment="Center" 
-									  TextAlignment="Left" 
-									  Margin="10, 0, 0, 0" 
-									  Grid.Column="1" 
-									  />
-
+						
+						<ui:Image 
+							Source="/MyResx/CReset.png" 
+							Grid.Column="0" 
+							/>
+							
+						<ui:TextBlock 
+							Text="{Binding TxtReset}" 
+							FontWeight="Bold" 
+							VerticalAlignment="Center" 
+							TextAlignment="Left" 
+							Margin="10, 0, 0, 0" 
+							Grid.Column="1" 
+							/>
+							
 					</Grid>
-
+					
 				</ui:Button>
-
+				
 			</Grid>
-
+			
 		</Grid>
 		
 	</Grid>
